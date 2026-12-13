@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The things I regret</title>
+<meta name="description" content="A letter.">
+<meta name="theme-color" content="#1d1510">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Reenie+Beanie&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#33241a; --red:#8e1f1f;
+  --type:'Special Elite','Courier New',Courier,monospace;
+  --hand:'Caveat','Segoe Script','Bradley Hand',cursive;
+  --scrawl:'Reenie Beanie','Caveat','Segoe Script',cursive;
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .12 0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;overflow-x:hidden;color:var(--ink);font-family:var(--type);
+  background:radial-gradient(ellipse at 50% 25%,#3b2c20 0,#1d1510 78%) fixed #1d1510}
+body.locked{overflow:hidden}
+[hidden]{display:none!important}
+button{font:inherit}
+:focus-visible{outline:2px solid #d8c49a;outline-offset:4px}
+h1:focus{outline:none}
+
+/* ---------- ENVELOPE ---------- */
+.gate{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;
+  padding:1.5rem;text-align:center;background:radial-gradient(ellipse at 50% 40%,#3e2e21,#17110c 80%);transition:opacity 1.8s ease}
+.gate.fade{opacity:0}
+.gate-line{max-width:30rem;margin:0;font-size:clamp(1rem,3.8vw,1.2rem);line-height:1.75;color:#d8c49a}
+.envelope{position:relative;width:min(86vw,26rem);aspect-ratio:3/2;perspective:1400px;margin-top:1.2rem}
+.env-back,.env-paper,.env-front,.env-flap{position:absolute}
+.env-back{inset:0;border-radius:3px;background:var(--grain),linear-gradient(160deg,#c7ab75,#ad915c);box-shadow:0 22px 40px rgba(0,0,0,.65)}
+.env-paper{top:5%;bottom:5%;left:5%;right:5%;z-index:1;box-shadow:0 0 6px rgba(0,0,0,.35);transition:transform 2.6s ease-in-out;
+  background:repeating-linear-gradient(transparent 0 15px,rgba(90,60,30,.18) 15px 16px),var(--grain),#eadcb4}
+.env-front{inset:0;z-index:2;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);background:var(--grain),linear-gradient(200deg,#d2b781,#b99d68)}
+.env-flap{top:0;left:0;right:0;height:56%;z-index:3;transform-origin:top center;clip-path:polygon(0 0,100% 0,50% 100%);
+  background:var(--grain),linear-gradient(180deg,#bfa36d,#a68a55);transition:transform 3s cubic-bezier(.45,0,.2,1),z-index 0s 1.4s}
+.env-seal{position:absolute;left:50%;top:56%;z-index:5;width:22%;aspect-ratio:1;padding:0;border:0;background:none;cursor:pointer;
+  transform:translate(-50%,-50%);filter:drop-shadow(0 3px 4px rgba(0,0,0,.55));transition:opacity 1.3s ease,transform 1.3s ease}
+.env-seal svg{width:100%;height:100%;display:block}
+.breaking .env-seal{opacity:0;transform:translate(-50%,-46%) scale(1.12) rotate(7deg);pointer-events:none}
+.open .env-flap{transform:rotateX(180deg);z-index:0}
+.lift .env-paper{transform:translateY(-62%)}
+.open-btn{background:none;border:0;border-bottom:1px solid rgba(216,196,154,.5);padding:.6rem 1rem;color:#d8c49a;
+  font-size:1.15rem;letter-spacing:.04em;cursor:pointer;transition:color .6s,opacity 1.2s}
+.open-btn:hover{color:#f0e2bd}
+.opening .open-btn{opacity:0;pointer-events:none}
+
+/* ---------- LETTER ---------- */
+.letter{padding:clamp(1rem,4vw,3rem) clamp(.7rem,3vw,1.5rem) 7rem;opacity:0;transition:opacity 2.4s ease;overflow-x:clip}
+.letter.show{opacity:1}
+.paper{position:relative;max-width:44rem;margin:2.5rem auto 0;border:1px solid rgba(70,45,20,.55);border-radius:2px;
+  padding:clamp(2.4rem,7vw,5rem) clamp(1.3rem,6.5vw,4.5rem) clamp(2rem,6vw,3.5rem);
+  background:
+    radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(120,80,30,.3) 100%),
+    linear-gradient(115deg,transparent 40%,rgba(120,80,40,.08) 41%,transparent 43%),
+    linear-gradient(72deg,transparent 62%,rgba(255,240,200,.2) 63%,transparent 66%),
+    var(--grain),linear-gradient(170deg,#ead9ac,#dcc58f);
+  box-shadow:inset 0 0 70px rgba(110,70,25,.5),0 25px 60px rgba(0,0,0,.7)}
+.paper::after{content:"";position:absolute;inset:.7rem;border:1px solid rgba(90,60,30,.16);pointer-events:none}
+.paper h1{margin:0 0 2.2rem;font-family:var(--hand);font-weight:600;font-size:clamp(2.2rem,9vw,3.4rem);line-height:1.15;color:#2a1810}
+.paper p{position:relative;margin:0 0 1.7em;font-size:clamp(1.02rem,3.9vw,1.18rem);line-height:1.95;
+  overflow-wrap:break-word;text-shadow:0 0 1px rgba(51,36,26,.4)}
+.paper strong{font-family:var(--hand);font-weight:600;font-size:1.3em;line-height:1.5;color:#2a1810;
+  padding-bottom:.08em;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 8' preserveAspectRatio='none'><path d='M1 5 C30 2 60 7 100 4 S170 3 199 5' fill='none' stroke='%238e1f1f' stroke-opacity='.55' stroke-width='2' stroke-linecap='round'/></svg>") 0 100%/0 .3em no-repeat;
+  transition:background-size 2.6s ease .9s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.paper p>strong:only-child{display:inline-block;font-size:1.7em;transform:rotate(-.6deg)}
+.in strong,html:not(.js) strong{background-size:100% .3em}
+
+/* reveal on scroll */
+.js .reveal{opacity:0;transform:translateY(12px);transition:opacity 2s ease,transform 2s ease}
+.js .reveal.in{opacity:1;transform:none}
+
+/* decorations */
+.deco{position:absolute;pointer-events:none;user-select:none}
+.flower{height:auto;filter:sepia(.4) saturate(.65);opacity:.88}
+.f-top{top:-36px;right:-14px;width:110px;transform:rotate(24deg)}
+.f-mid{right:-14px;top:-8px;width:64px;transform:rotate(-18deg);opacity:.75}
+.f-end{left:-20px;top:-34px;width:72px;transform:rotate(14deg);opacity:.8}
+.seal-s{top:-20px;left:-14px;width:62px;transform:rotate(-12deg);filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}
+.petal-s{width:12px;height:9px;border-radius:70% 0 70% 30%;background:#c79a97;opacity:.55}
+.stain{right:6%;top:-22px;width:120px;height:100px;border-radius:48% 52% 45% 55%;mix-blend-mode:multiply;
+  background:radial-gradient(ellipse at 40% 45%,rgba(40,25,15,.45),rgba(40,25,15,.16) 45%,transparent 70%),
+    radial-gradient(circle at 78% 72%,rgba(40,25,15,.32) 0 6px,transparent 7px),
+    radial-gradient(circle at 18% 82%,rgba(40,25,15,.26) 0 3px,transparent 4px)}
+.ink-dash{width:96px;height:10px;margin:0 0 2rem;opacity:.5;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10'><path d='M2 6 C25 2 50 8 98 4' fill='none' stroke='%2333241a' stroke-width='2.2' stroke-linecap='round'/></svg>") center/100% 100% no-repeat}
+.heart-fig{margin:2.2rem 0 2.6rem;text-align:center}
+.heart-fig svg{width:76px;height:76px;color:var(--red);opacity:.85;transform:rotate(-5deg)}
+.pen-fig{margin:1rem 0 0;text-align:right}
+.pen-fig svg{width:min(60%,190px);height:auto;aspect-ratio:220/40;transform:rotate(-6deg);opacity:.92}
+
+/* falling petals */
+.petal{position:fixed;top:-20px;left:var(--x);width:var(--s);height:calc(var(--s)*.75);border-radius:70% 0 70% 30%;
+  background:#c9a09c;opacity:0;pointer-events:none;z-index:5;animation:fall var(--d) linear var(--l) infinite}
+@keyframes fall{
+  0%{transform:translate3d(0,-5vh,0) rotate(0);opacity:0}
+  10%{opacity:.4}
+  50%{transform:translate3d(34px,55vh,0) rotate(170deg)}
+  90%{opacity:.3}
+  100%{transform:translate3d(-22px,108vh,0) rotate(340deg);opacity:0}}
+
+/* ---------- FINAL POPUP ---------- */
+body.modal{overflow:hidden}
+#intro.show{transition-duration:1.5s}
+#intro .pp-card{transition-duration:1.8s}
+.end-wrap{margin-top:2.2rem;text-align:center}
+.end-btn{max-width:100%;padding:.8rem 1.3rem;font-family:var(--type);font-size:clamp(.95rem,3.6vw,1.08rem);line-height:1.5;color:#3a2a1c;cursor:pointer;
+  background:rgba(255,246,220,.35);border:1px solid rgba(70,45,20,.6);border-radius:2px;box-shadow:inset 0 0 10px rgba(110,70,25,.2);transition:background .6s,color .6s}
+.end-btn:hover{background:rgba(255,246,220,.6);color:#1f130b}
+.end-btn:focus-visible{outline-color:#4a3626}
+.end{height:2px}
+.popup{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;transition:opacity 3s ease;
+  background:radial-gradient(ellipse at 50% 45%,rgba(20,13,8,.6),rgba(8,5,3,.9))}
+.popup.show{opacity:1}
+.popup:not(.show){transition-duration:1.2s}
+.pp-card{position:relative;width:min(100%,27rem);max-height:88vh;max-height:min(88dvh,46rem);display:flex;flex-direction:column;outline:none;border-radius:3px;
+  border:1px solid rgba(70,45,20,.6);transform:translateY(12px) rotate(-.7deg);transition:transform 3.8s ease;
+  background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(120,80,30,.35)),var(--grain),linear-gradient(168deg,#ead9ac,#d9c08a);
+  box-shadow:inset 0 0 50px rgba(110,70,25,.5),0 22px 60px rgba(0,0,0,.8)}
+.popup.show .pp-card{transform:rotate(-.7deg)}
+.pp-flower{position:absolute;z-index:2;top:-28px;right:-12px;width:62px;height:auto;transform:rotate(28deg);filter:sepia(.4) saturate(.65);opacity:.88;pointer-events:none}
+.pp-stain{position:absolute;z-index:1;border-radius:50%;mix-blend-mode:multiply;pointer-events:none}
+.pp-scroll{position:relative;flex:1;overflow-y:auto;overscroll-behavior:contain;padding:2.6rem 1.7rem 1.2rem;text-align:center;-webkit-overflow-scrolling:touch}
+.pp-big{font-family:var(--hand);font-weight:600;font-size:clamp(1.9rem,8vw,2.3rem);line-height:1.25;margin:.15rem 0;color:#2a1810}
+.pp-text{font-family:var(--hand);font-weight:500;font-size:clamp(1.3rem,5.4vw,1.5rem);line-height:1.5;margin:1.4rem 0 0;color:#33241a}
+.pp-note{font-family:var(--hand);font-weight:500;font-size:clamp(1.35rem,5.6vw,1.6rem);line-height:1.55;margin:.4rem 0;color:#33241a;text-align:left}
+.pp-heart{display:block;width:76px;height:76px;margin:1.6rem auto 1.5rem;color:var(--red)}
+.pp-small{font-family:var(--scrawl);font-size:clamp(2rem,8vw,2.5rem);line-height:1.25;margin:.2rem 0;color:#2f2018}
+.pp-final{font-family:var(--scrawl);font-size:clamp(2.6rem,11vw,3.4rem);line-height:1.2;margin:1.8rem 0 .6rem;color:#2f2018}
+.rv{opacity:0;transition:opacity 2.2s ease}
+.rv.on{opacity:1}
+.rv.wipe{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto;clip-path:inset(-15% 100% -15% 0);transition:clip-path 2.2s cubic-bezier(.4,0,.3,1),opacity .8s ease}
+.rv.wipe.on{clip-path:inset(-15% -3% -15% 0)}
+.pp-final.wipe{transition-duration:3.4s,1.2s}
+.pp-foot{padding:.5rem 1rem 1.3rem;text-align:center}
+.pp-close{background:none;border:0;border-bottom:1px solid rgba(51,36,26,.5);padding:.5rem 1.1rem;color:#4a3626;font-family:var(--type);font-size:1rem;letter-spacing:.05em;cursor:pointer}
+.pp-close:hover{color:#1f130b}
+.pp-close:focus-visible{outline-color:#4a3626}
+
+@media (max-width:600px){
+  .f-top{width:80px;top:-26px;right:-10px}
+  .f-mid{width:46px;right:-10px;opacity:.5}
+  .f-end{width:52px;left:-12px;opacity:.55}
+  .seal-s{width:50px;left:-10px}
+  .stain{width:90px;height:76px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important;animation:none!important}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body class="locked">
+
+<!-- Hand-drawn art, defined once and reused. No image files needed. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3.5"/>
+    </filter>
+    <radialGradient id="wax" cx="40%" cy="35%" r="75%">
+      <stop offset="0" stop-color="#b3302c"/><stop offset=".55" stop-color="#7d1816"/><stop offset="1" stop-color="#4e0c0b"/>
+    </radialGradient>
+  </defs>
+
+  <symbol id="flower" viewBox="0 0 100 170">
+    <path d="M52 168 C50 130 56 100 48 62" fill="none" stroke="#7a6847" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M51 120 C36 112 26 98 24 88 C38 90 48 100 51 120Z" fill="#8f8a62" opacity=".7"/>
+    <path d="M53 100 C66 94 76 82 78 72 C64 74 55 84 53 100Z" fill="#8f8a62" opacity=".6"/>
+    <g transform="translate(48 46)" opacity=".88">
+      <g fill="#cfa3a0" stroke="#a97b78" stroke-width="1">
+        <ellipse cx="0" cy="-22" rx="11" ry="19"/>
+        <ellipse cx="0" cy="-22" rx="11" ry="19" transform="rotate(72)"/>
+        <ellipse cx="0" cy="-22" rx="11" ry="19" transform="rotate(144)"/>
+        <ellipse cx="0" cy="-22" rx="11" ry="19" transform="rotate(216)"/>
+        <ellipse cx="0" cy="-22" rx="11" ry="19" transform="rotate(288)"/>
+      </g>
+      <circle r="6" fill="#8a6a4a"/><circle r="2" cx="1" cy="-1" fill="#5d4630"/>
+    </g>
+  </symbol>
+
+  <symbol id="heart" viewBox="0 0 100 100">
+    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)">
+      <path d="M50 90 C16 64 6 38 20 24 C32 13 46 20 50 33 C54 20 68 13 80 24 C94 38 84 64 50 90Z" stroke-width="3"/>
+      <path d="M22 29 C30 19 44 25 49 37" stroke-width="1.4" opacity=".55"/>
+      <path d="M50 33 L43 47 L55 58 L44 70 L52 82" stroke-width="3.2"/>
+    </g>
+  </symbol>
+
+  <symbol id="seal" viewBox="0 0 100 100">
+    <path d="M50 4 C62 2 72 8 80 14 C92 20 98 34 96 48 C99 62 92 76 82 84 C72 94 58 98 46 96 C32 98 20 90 12 80 C2 68 2 52 6 40 C8 26 18 14 30 8 C36 5 43 5 50 4Z" fill="url(#wax)"/>
+    <circle cx="50" cy="50" r="31" fill="none" stroke="#3a0808" stroke-opacity=".5" stroke-width="2"/>
+    <use href="#heart" x="28" y="28" width="44" height="44" style="color:#3a0808" opacity=".8"/>
+  </symbol>
+
+  <symbol id="pen" viewBox="0 0 220 40">
+    <path d="M60 14 L205 6 Q216 5 216 12 L216 24 Q216 31 205 30 L60 26Z" fill="#2b2118"/>
+    <path d="M60 14 L205 6 L205 11 L60 18Z" fill="#fff" opacity=".13"/>
+    <rect x="150" y="8" width="5" height="22" fill="#a8864a"/>
+    <path d="M60 14 L40 17 L40 23 L60 26Z" fill="#a8864a"/>
+    <path d="M40 17 L4 20 L40 23Z" fill="#c2a566"/>
+    <path d="M30 20 L4 20" stroke="#2b2118" stroke-width=".8"/>
+  </symbol>
+</svg>
+
+<!-- THE ENVELOPE -->
+<section id="gate" class="gate" aria-label="Opening">
+  <p class="gate-line">I wrote this slowly, a little at a time, because it was never easy.</p>
+  <div class="envelope" id="envelope">
+    <div class="env-back"></div>
+    <div class="env-paper"></div>
+    <div class="env-front"></div>
+    <div class="env-flap"></div>
+    <button type="button" class="env-seal" id="sealBtn" aria-label="Break the seal and open the letter">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#seal"/></svg>
+    </button>
+  </div>
+  <button type="button" class="open-btn" id="openBtn">Open when you're ready.</button>
+</section>
+
+<!-- THE LETTER -->
+<main id="letter" class="letter" hidden>
+  <article class="paper">
+    <svg class="deco flower f-top" viewBox="0 0 100 170" aria-hidden="true"><use href="#flower"/></svg>
+    <svg class="deco seal-s" viewBox="0 0 100 100" aria-hidden="true"><use href="#seal"/></svg>
+    <span class="deco petal-s" style="top:12%;right:7%;transform:rotate(30deg)"></span>
+    <span class="deco petal-s" style="top:41%;left:3%;transform:rotate(-50deg)"></span>
+    <span class="deco petal-s" style="top:73%;right:4%;transform:rotate(80deg)"></span>
+
+    <h1 id="title" tabindex="-1">The things I regret</h1>
+
+    <p>i am sitting here all alone right now.<br>
+      Filled with guilt, anger, disappointment, and a feeling i can't even put into words.<br>
+      Maybe it is the tiredness of a heart that gave everything and was left with nothing.</p>
+
+    <p>I never thought i would ever say this.<br>
+      <strong>But loving her was maybe the biggest mistake of my life.</strong></p>
+
+    <p>I made her the first thought of my morning and the last thought before i slept.<br>
+      I started my days with her. I ended my days with her.<br>
+      I made her my whole world. She became such a big part of my life that everything seemed to revolve around her.<br>
+      And that was my mistake. Maybe my biggest one.</p>
+
+    <div class="ink-dash" aria-hidden="true"></div>
+
+    <p>It feels strange even hearing these words. More strange saying them.<br>
+      If i could meet myself from one year ago, i would fight with him.<br>
+      I would sit him down and try to make him understand what i know today.<br>
+      And the hardest part is, i feel angry at myself.<br>
+      For meeting her. For talking to her. For letting my heart get so attached.<br>
+      For making her someone i couldnt imagine my life without.<span class="deco stain" aria-hidden="true"></span></p>
+
+    <p>I kept giving everything i had, hoping that one day the effort would finally feel mutual.<br>
+      She never accepted a mistake. It was always mine.<br>
+      Even when i was not wrong, i said sorry. I swallowed the hurt. I swallowed the disrespect.<br>
+      I said sorry just so she would stay.</p>
+
+    <p>For 3 months the distance was hurting me so much.<br>
+      But i understood her work. I understood she cant talk.<br>
+      I stopped complaining, even though the distance was hurting me every single day. I kept telling myself to understand her, because i knew she had her own responsibilities.<br>
+      But when my work stopped me from talking, i got insulted. I got taunted.<br>
+      She never thought, maybe there is a reason.<br>
+      Even after i explained, again and again, nothing changed.</p>
+
+    <p>When something went wrong, i felt detached, not knowing what i did.<br>
+      I asked again and again. She never tried to know why my tone changed.<br>
+      Why i couldnt call.<br>
+      And when i finally got some time and tried to talk, there was no reply.<br>
+      And the moment i got busy, the call was cut.</p>
+
+    <p>I needed someone to stand next to me in my hard times.<br>
+      Someone who listens to my pain.<br>
+      Not someone who uses my pain to hurt me more.<br>
+      She said nasty things about my life. About my situation.<br>
+      I needed someone who would understand my struggles and encourage me to become better.<br>
+      Instead, i felt more alone, and slowly became someone i never wanted to be.<br>
+      The monster in her story. The villain of her life.<br>
+      Because i reacted to the insults. To the mental torture. To the emotional pain.<br>
+      And every time i reacted, i was the one who had to apologise.<br>
+      Nobody asked what made me react.</p>
+
+    <p>I know i wasn't always easy to love.<br>
+      I said things i regret, reacted in ways i shouldn't have and sometimes allowed my pain to turn into anger.<br>
+      Being hurt doesn't make everything i did right.<br>
+      I wish i had known when to stop, when to walk away and when to choose my own peace instead of letting things reach a point where we both got hurt.</p>
+
+    <p>Sometimes it felt like no matter how much i endured, my pain was never enough for her to understand.<br>
+      But there is a limit.<br>
+      A limit to how many insults a heart can swallow.<br>
+      A limit to how many times a man can call, and beg, and convince, while he is breaking inside.<br>
+      She never knew when to stop.</p>
+
+    <p>I was not happy for so long.<br>
+      I had no reason to stay, except that i loved her too much.<br>
+      And losing her was too hard.<br>
+      So i kept trying. Thinking maybe it will get better.<br>
+      It only got worse.</p>
+
+    <p>And then, i cried.<br>
+      In places i never cried before.<br>
+      In a restaurant, while talking to her. In public.<br>
+      In the bus. While eating, alone, thinking, and hurting.<br>
+      I cried for her in a way i never thought i would cry for anyone.<br>
+      I tried so hard to stop. I couldnt.<br>
+      My tears came on their own, like my body had stopped listening to me.<br>
+      I have never cried like that for anybody.<br>
+      The hardest part wasn't just that i cried. It was realising how much of myself i had lost trying to hold on to someone.<svg class="deco flower f-mid" viewBox="0 0 100 170" aria-hidden="true"><use href="#flower"/></svg></p>
+
+    <p>And now i cant even cry when i want to.<br>
+      I see people, and i start laughing.<br>
+      I control my laugh. I control everything.<br>
+      And i feel regret. I feel shame.<br>
+      And anger. Mostly at myself.</p>
+
+    <p>I loved her so much that i kept making excuses for things that were slowly breaking my trust.<br>
+      I kept holding on to the person i believed she was, even when the relationship no longer felt the same.</p>
+
+    <p>I never thought the person who meant so much to me<br>
+      would become a memory that hurts this much.</p>
+
+    <p>If i could go back, i would tell that boy one thing.<br>
+      Not everyone you make your whole world<br>
+      will make you feel like you belong in theirs.</p>
+
+    <p>I chose the wrong person to give so much of myself to. She was never meant for me.<svg class="deco flower f-end" viewBox="0 0 100 170" aria-hidden="true"><use href="#flower"/></svg></p>
+
+    <figure class="heart-fig" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#heart"/></svg></figure>
+
+    <p><strong>I didn't just lose her. I lost myself trying not to lose her.</strong></p>
+
+    <p>And now, i am not asking for her to come back. I'm just hoping that one day, my heart will stop searching for someone who is no longer meant to be in my life.</p>
+
+    <figure class="pen-fig" aria-hidden="true"><svg viewBox="0 0 220 40"><use href="#pen"/></svg></figure>
+
+    <div class="end-wrap"><button type="button" class="end-btn" id="endBtn">Wait a second, Dont close the app. Click this botton</button></div>
+  </article>
+
+  <div id="end" class="end" aria-hidden="true"></div>
+</main>
+
+<!-- OPENING NOTE POPUP -->
+<div id="intro" class="popup" role="dialog" aria-modal="true" aria-label="A note before the letter" hidden>
+  <div class="pp-card" tabindex="-1">
+    <svg class="pp-flower" viewBox="0 0 100 170" aria-hidden="true"><use href="#flower"/></svg>
+    <span class="pp-stain" style="left:7%;bottom:20%;width:64px;height:52px;background:radial-gradient(ellipse at 45% 45%,rgba(40,25,15,.4),rgba(40,25,15,.12) 50%,transparent 72%)" aria-hidden="true"></span>
+    <span class="pp-stain" style="right:10%;bottom:34%;width:22px;height:18px;background:radial-gradient(circle,rgba(40,25,15,.35),transparent 70%)" aria-hidden="true"></span>
+    <div class="pp-scroll">
+      <p class="pp-note rv" data-gap="0">I still can't believe how you cursed me yesterday, out of nowhere because you couldn't accept the truth. It was so unexpected. When I called you again, thinking maybe you had said it out of anger or that it was just a slip of the tongue, I couldn't hear even the slightest hint of remorse in your voice., Anyways please read the whole letter and after you finish reading this I would have already blocked you from everywhere</p>
+    </div>
+    <div class="pp-foot"><button type="button" class="pp-close" id="introClose">Read the letter</button></div>
+  </div>
+</div>
+
+<!-- FINAL EMOTIONAL POPUP -->
+<div id="popup" class="popup" role="dialog" aria-modal="true" aria-label="Final words" hidden>
+  <div class="pp-card" tabindex="-1">
+    <svg class="pp-flower" viewBox="0 0 100 170" aria-hidden="true"><use href="#flower"/></svg>
+    <span class="pp-stain" style="left:6%;bottom:16%;width:70px;height:58px;background:radial-gradient(ellipse at 45% 45%,rgba(40,25,15,.4),rgba(40,25,15,.12) 50%,transparent 72%)" aria-hidden="true"></span>
+    <span class="pp-stain" style="right:9%;top:30%;width:26px;height:22px;background:radial-gradient(circle,rgba(40,25,15,.35),transparent 70%)" aria-hidden="true"></span>
+    <div class="pp-scroll" id="ppScroll">
+      <p class="pp-big rv wipe" data-gap="2600">I do love you.</p>
+      <p class="pp-big rv wipe" data-gap="2600">I did.</p>
+      <p class="pp-big rv wipe" data-gap="3400">And I will always.</p>
+      <p class="pp-text rv" data-gap="5200">Every single feeling I ever shared with you was genuine. Every word, every promise, every moment and every time I told you I loved you, I meant it. I was never pretending. I really did love you, and nothing can change the fact that those feelings were real.</p>
+      <svg class="pp-heart rv" data-gap="4200" data-scroll="1" viewBox="0 0 100 100" aria-hidden="true"><use href="#heart"/></svg>
+      <p class="pp-small rv wipe" data-gap="2800" data-scroll="1">I'm sorry.</p>
+      <p class="pp-small rv wipe" data-gap="2800">I can't.</p>
+      <p class="pp-small rv wipe" data-gap="5200">Don't hate me.</p>
+      <p class="pp-final rv wipe" data-gap="0" data-scroll="1">Will always love you.</p>
+    </div>
+    <div class="pp-foot"><button type="button" class="pp-close" id="ppClose">Close</button></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (s) { return document.querySelector(s); };
+  var gate = $('#gate'), env = $('#envelope'), letter = $('#letter');
+  var opened = false;
+
+  function sleep(ms) {
+    return new Promise(function (r) { setTimeout(r, reduce ? Math.min(ms, 150) : ms); });
+  }
+
+  /* 1. Envelope: seal fades, flap opens, paper rises, screen fades, letter appears */
+  async function openLetter() {
+    if (opened) return;
+    opened = true;
+    gate.classList.add('opening');
+    env.classList.add('breaking');
+    await sleep(1100);
+    env.classList.add('open');
+    await sleep(3000);
+    env.classList.add('lift');
+    await sleep(2700);
+    gate.classList.add('fade');
+    await sleep(1900);
+    showLetter();
+  }
+
+  function showLetter() {
+    gate.hidden = true;
+    document.body.classList.remove('locked');
+    letter.hidden = false;
+    window.scrollTo(0, 0);
+    setupReveal();
+    void letter.offsetWidth;
+    letter.classList.add('show');
+    var title = $('#title');
+    if (title) title.focus({ preventScroll: true });
+    startPetals();
+    setupIntro();
+    setupEnding();
+  }
+
+  /* Opening note: shown over the letter before any of the writing; closes only when the reader chooses */
+  function setupIntro() {
+    var pop = $('#intro'), card = pop.querySelector('.pp-card'), btn = $('#introClose');
+    var note = pop.querySelector('.rv'), isOpen = false, shut = false;
+    async function show() {
+      await sleep(250);
+      pop.hidden = false;
+      document.body.classList.add('modal');
+      void pop.offsetWidth;
+      pop.classList.add('show');
+      card.focus({ preventScroll: true });
+      isOpen = true;
+      await sleep(900);
+      note.classList.add('on');
+    }
+    async function close() {
+      if (!isOpen || shut) return;
+      shut = true;
+      pop.classList.remove('show');
+      await sleep(1400);
+      pop.hidden = true;
+      document.body.classList.remove('modal');
+      var t = $('#title');
+      if (t) t.focus({ preventScroll: true });
+    }
+    btn.addEventListener('click', close);
+    document.addEventListener('keydown', function (e) {
+      if (!isOpen || shut) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'Tab') { e.preventDefault(); btn.focus(); }
+    });
+    show();
+  }
+
+  /* 2. Gentle fade-in as the reader scrolls */
+  function setupReveal() {
+    var items = document.querySelectorAll('.paper > :not(.deco)');
+    for (var i = 0; i < items.length; i++) items[i].classList.add('reveal');
+    if (!('IntersectionObserver' in window)) {
+      for (var j = 0; j < items.length; j++) items[j].classList.add('in');
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    for (var k = 0; k < items.length; k++) io.observe(items[k]);
+  }
+
+  /* 3. A few slow, faded petals */
+  function startPetals() {
+    if (reduce) return;
+    for (var i = 0; i < 7; i++) {
+      var p = document.createElement('span');
+      p.className = 'petal';
+      p.setAttribute('aria-hidden', 'true');
+      p.style.setProperty('--x', (Math.random() * 96) + 'vw');
+      p.style.setProperty('--s', (9 + Math.random() * 7) + 'px');
+      p.style.setProperty('--d', (24 + Math.random() * 16) + 's');
+      p.style.setProperty('--l', (Math.random() * 18) + 's');
+      document.body.appendChild(p);
+    }
+  }
+
+  /* 4. The final popup: opens once the reader reaches the end, closes only when they choose */
+  function setupEnding() {
+    var end = $('#end'), popup = $('#popup'), card = popup.querySelector('.pp-card');
+    var scroller = $('#ppScroll'), closeBtn = $('#ppClose');
+    var steps = [].slice.call(popup.querySelectorAll('.rv'));
+    var seen = false, timer = null, isOpen = false, closed = false, touched = false, lastFocus = null;
+
+    scroller.addEventListener('wheel', function () { touched = true; }, { passive: true });
+    scroller.addEventListener('touchstart', function () { touched = true; }, { passive: true });
+
+    function follow(el) {
+      if (touched) return;
+      var s = scroller.getBoundingClientRect(), r = el.getBoundingClientRect();
+      if (r.bottom > s.bottom - 16) {
+        scroller.scrollTo({ top: scroller.scrollTop + (r.bottom - s.bottom) + 60, behavior: reduce ? 'auto' : 'smooth' });
+      }
+    }
+
+    async function play() {
+      await sleep(4200);
+      for (var i = 0; i < steps.length; i++) {
+        if (closed) return;
+        steps[i].classList.add('on');
+        if (steps[i].getAttribute('data-scroll')) follow(steps[i]);
+        await sleep(parseInt(steps[i].getAttribute('data-gap'), 10) || 0);
+      }
+    }
+
+    function openPopup() {
+      if (isOpen) return;
+      isOpen = true;
+      var eb = $('#endBtn'); if (eb) eb.hidden = true;
+      lastFocus = document.activeElement;
+      popup.hidden = false;
+      document.body.classList.add('modal');
+      void popup.offsetWidth;
+      popup.classList.add('show');
+      card.focus({ preventScroll: true });
+      play();
+    }
+
+    async function closePopup() {
+      if (!isOpen || closed) return;
+      closed = true;
+      popup.classList.remove('show');
+      await sleep(1400);
+      popup.hidden = true;
+      document.body.classList.remove('modal');
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    }
+
+    closeBtn.addEventListener('click', closePopup);
+    document.addEventListener('keydown', function (e) {
+      if (!isOpen || closed) return;
+      if (e.key === 'Escape') closePopup();
+      if (e.key === 'Tab') { e.preventDefault(); closeBtn.focus(); }
+    });
+
+    function arm() {
+      if (timer) return;
+      timer = setTimeout(function () {
+        timer = null;
+        if (seen) { if (io) io.disconnect(); openPopup(); }
+      }, reduce ? 500 : 3500);
+    }
+
+    var io = null;
+    function nearEnd() {
+      var r = end.getBoundingClientRect();
+      return r.top < window.innerHeight + 40 ||
+        (window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 160;
+    }
+    var eb0 = $('#endBtn');
+    if (eb0) eb0.addEventListener('click', function () { if (io) io.disconnect(); openPopup(); });
+    var poll = setInterval(function () {
+      if (isOpen) { clearInterval(poll); return; }
+      seen = nearEnd();
+      if (seen) arm();
+    }, 400);
+  }
+
+  $('#sealBtn').addEventListener('click', openLetter);
+  $('#openBtn').addEventListener('click', openLetter);
+})();
+</script>
+</body>
+</html>
